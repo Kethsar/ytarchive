@@ -17,7 +17,8 @@ If they work, great. If not, too bad.
 
 ## Usage
 
-`--potoken` is REQUIRED. Without one you will almost certainly encounter issues in regards to "Video details not found."
+`--potoken` is not needed for public streams. When YouTube does not provide a DASH manifest, URLs are retrieved using clients that do not require a PO token.
+These clients do not support cookies, so members only streams may still fail, with or without a PO token.
 Read [yt-dlp docs](https://github.com/yt-dlp/yt-dlp/wiki/PO-Token-Guide#guide-providing-a-po-token-manually-for-use-with-mweb-client) for a guide on getting a PO token.
 
 ```
@@ -185,7 +186,7 @@ Options:
 		Default is '%(title)s-%(id)s'
 
 	--potoken <PO TOKEN>
-		PO Token from your browser, basically required along with cookies these days.
+		PO Token from your browser, not needed for public streams.
 		Refer to https://github.com/yt-dlp/yt-dlp/wiki/PO-Token-Guide#guide-providing-a-po-token-manually-for-use-with-mweb-client
 
 	--proxy <SCHEME>://[<USER>:<PASS>@]<HOST>:<PORT>

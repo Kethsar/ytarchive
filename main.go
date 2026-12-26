@@ -210,7 +210,7 @@ Options:
 		Default is '%[3]s'
 
 	--potoken <PO TOKEN>
-		PO Token from your browser, basically required along with cookies these days.
+		PO Token from your browser, not needed for public streams.
 		Refer to https://github.com/yt-dlp/yt-dlp/wiki/PO-Token-Guide#guide-providing-a-po-token-manually-for-use-with-mweb-client
 
 	--proxy <SCHEME>://[<USER>:<PASS>@]<HOST>:<PORT>
