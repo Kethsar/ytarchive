@@ -706,7 +706,8 @@ func (di *DownloadInfo) ParseInputUrl() error {
 Get download URLs from the DASH manifest
 Attempts to grab from the Web API player response as well as desktop,
 favouring Web API. Any formats not found in the Web API are looked for in the
-desktop player response.
+desktop player response. If neither has a manifest, falls back to the adaptive
+formats of clients that do not need a PO Token.
 */
 func (di *DownloadInfo) GetDownloadUrls(pr *PlayerResponse) map[int]string {
 	urls := make(map[int]string)
@@ -747,6 +748,15 @@ func (di *DownloadInfo) GetDownloadUrls(pr *PlayerResponse) map[int]string {
 				urls[itag] = url
 				LogTrace("Setting itag %d from web page DASH manifest", itag)
 			}
+		}
+	}
+
+	// YouTube no longer gives a DASH manifest in most cases
+	if len(urls) == 0 {
+		directUrls, lastSq := di.GetUrlsFromDirectClients()
+		if len(directUrls) > 0 {
+			urls = directUrls
+			di.LastSq = lastSq
 		}
 	}
 
@@ -826,9 +836,11 @@ func (di *DownloadInfo) GetVideoInfo() bool {
 	pmfr := pr.Microformat.PlayerMicroformatRenderer
 	isLive := pmfr.LiveBroadcastDetails.IsLiveNow
 
-	targetDur := int(streamData.AdaptiveFormats[0].TargetDurationSec)
-	if targetDur > 0 {
-		di.TargetDuration = targetDur
+	if len(streamData.AdaptiveFormats) > 0 {
+		targetDur := int(streamData.AdaptiveFormats[0].TargetDurationSec)
+		if targetDur > 0 {
+			di.TargetDuration = targetDur
+		}
 	}
 	dlUrls := di.GetDownloadUrls(pr)
 
